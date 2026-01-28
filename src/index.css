@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 220 20% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 10%;
+
+    --primary: 0 84% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 220 20% 20%;
+
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 10% 46%;
+
+    --accent: 0 84% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 0 84% 50%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 0 84% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 80% 96%;
+    --sidebar-accent-foreground: 0 84% 40%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 0 84% 50%;
+
+    /* Custom bus booking tokens */
+    --bus-red: 0 84% 50%;
+    --bus-red-dark: 0 84% 40%;
+    --bus-red-light: 0 80% 96%;
+    --bus-gray: 220 14% 96%;
+    --bus-gray-dark: 220 10% 70%;
+    --seat-available: 142 76% 36%;
+    --seat-booked: 220 10% 80%;
+    --seat-selected: 0 84% 50%;
+    --seat-female: 348 83% 47%;
+
+    /* Shadows */
+    --shadow-card: 0 4px 20px -4px hsl(220 20% 10% / 0.08);
+    --shadow-elevated: 0 8px 30px -6px hsl(220 20% 10% / 0.12);
+    --shadow-button: 0 4px 14px -2px hsl(0 84% 50% / 0.4);
+  }
+
+  .dark {
+    --background: 220 20% 10%;
+    --foreground: 0 0% 98%;
+
+    --card: 220 20% 14%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 220 20% 14%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 0 84% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 20% 20%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 220 20% 20%;
+    --muted-foreground: 220 10% 60%;
+
+    --accent: 0 84% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 20% 20%;
+    --input: 220 20% 20%;
+    --ring: 0 84% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', sans-serif;
+  }
+}
+
+@layer components {
+  .search-card {
+    @apply bg-card rounded-2xl p-6 shadow-[var(--shadow-elevated)];
+  }
+
+  .bus-card {
+    @apply bg-card rounded-xl p-4 shadow-[var(--shadow-card)] border border-border/50 hover:shadow-[var(--shadow-elevated)] transition-shadow duration-300;
+  }
+
+  .filter-card {
+    @apply bg-card rounded-xl p-4 shadow-[var(--shadow-card)] border border-border/50;
+  }
+
+  .seat {
+    @apply w-10 h-10 rounded-lg flex items-center justify-center text-xs font-medium cursor-pointer transition-all duration-200;
+  }
+
+  .seat-available {
+    @apply bg-[hsl(var(--seat-available)/0.15)] text-[hsl(var(--seat-available))] border-2 border-[hsl(var(--seat-available))] hover:bg-[hsl(var(--seat-available))] hover:text-white;
+  }
+
+  .seat-booked {
+    @apply bg-[hsl(var(--seat-booked))] text-muted-foreground cursor-not-allowed;
+  }
+
+  .seat-selected {
+    @apply bg-primary text-primary-foreground border-2 border-primary;
+  }
+
+  .seat-female {
+    @apply bg-[hsl(var(--seat-female)/0.15)] text-[hsl(var(--seat-female))] border-2 border-[hsl(var(--seat-female))];
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary to-[hsl(var(--bus-red-dark))] bg-clip-text text-transparent;
+  }
+
+  .hero-gradient {
+    background: linear-gradient(135deg, hsl(var(--bus-red)) 0%, hsl(var(--bus-red-dark)) 100%);
+  }
+
+  .glass-effect {
+    @apply bg-white/80 backdrop-blur-md;
+  }
+}
